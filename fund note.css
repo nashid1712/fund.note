@@ -21,3 +21,5 @@ body{background:#f1f5f9;padding:12px;padding-bottom:80px;color:#0f172a}
 .hidden{display:none}
 .topRow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .empty{text-align:center;padding:25px;color:#94a3b8}
+.person.neg{background:#fee2e2;border-left:4px solid #dc2626;border-radius:12px;margin-bottom:4px}
+.person.neg .avatar{background:#dc2626;color:#fff}

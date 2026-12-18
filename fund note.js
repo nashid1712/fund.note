@@ -17,7 +17,15 @@ function renderHome(){
   totalBal.innerText='₹'+(td-tw);totalCount.innerText=students.length;
   let q=(searchBox.value||'').toLowerCase().trim();
   let filtered=students.filter(p=>{if(!q)return true;return p.name.toLowerCase().includes(q) || String(p.number).includes(q);});
-  let html='';filtered.forEach(p=>{let c=calcPerson(p.name);let first=p.name.charAt(0).toUpperCase();html+=`<div class="person" onclick="openDetail('${p.name}')"><div class="flex"><div class="avatar">${first}</div><div><b>${p.name}</b><div class="small">Number ${p.number}</div></div></div><div style="text-align:right"><b style="color:${c.balance>=0?'#16a34a':'#dc2626'}">₹${c.balance}</b><div class="small">Balance</div></div></div>`;});
+  // MINUS BALANCE ULLAVAR ETTAVUM MUKALIL (kooduthal minus ullavar aadyam)
+  filtered.sort((a,b)=>{
+    let ba=calcPerson(a.name).balance, bb=calcPerson(b.name).balance;
+    let na=ba<0, nb=bb<0;
+    if(na!==nb) return na?-1:1;
+    if(na&&nb) return ba-bb;
+    return 0;
+  });
+  let html='';filtered.forEach(p=>{let c=calcPerson(p.name);let first=p.name.charAt(0).toUpperCase();html+=`<div class="person${c.balance<0?' neg':''}" onclick="openDetail('${p.name}')"><div class="flex"><div class="avatar">${first}</div><div><b>${p.name}</b><div class="small">Number ${p.number}</div></div></div><div style="text-align:right"><b style="color:${c.balance>=0?'#16a34a':'#dc2626'}">₹${c.balance}</b><div class="small">Balance</div></div></div>`;});
   if(students.length===0){studentList.innerHTML=`<div class="empty">👤 No People Yet<br><span style="font-size:13px">+ Add Person Click Cheythu Aale Cherku</span></div>`;}
   else if(filtered.length===0){studentList.innerHTML=`<div class="empty">🔍 No Result Found</div>`;}
   else{studentList.innerHTML=html;}
